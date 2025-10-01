@@ -155,4 +155,4 @@ def grafico_plotly(db: Session = Depends(database.get_db)):
         color=df_features["sospechoso"].map({1: "Normal", -1: "Sospechoso"}),
         hover_data=["id_cliente"]
     )
-    return fig.to_html(full_html=True)
+    return fig.to_html(full_html=False, include_plotlyjs="cdn")
